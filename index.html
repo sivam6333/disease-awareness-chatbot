@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Health Atlas · Disease awareness</title>
+<style>
+body{margin:6vh auto;width:min(92%,720px);background:#f3f6f1;color:#153832;font:17px/1.55 system-ui}h1{font:normal clamp(44px,8vw,76px) Georgia;margin:0}button,input{font:inherit;border:1px solid #9eb6a8;border-radius:12px;padding:12px;background:white;color:inherit;min-width:0}button{cursor:pointer}button:hover,button[type=submit]{background:#145846;color:white}nav,form{display:flex;gap:8px;flex-wrap:wrap}input{flex:1}#chat{margin:26px 0;max-height:46vh;overflow:auto}article{background:white;padding:18px;border-radius:16px;margin:10px 0;white-space:pre-line;overflow-wrap:anywhere}.user{margin-left:15%;background:#d4ede0}a{color:#006354;display:block;padding:8px 0}small{display:block;margin-top:14px}
+</style>
+<main><h1>Health Atlas</h1><p>Find a World Health Organization fact sheet by disease name. Try English or Hindi.</p>
+<nav aria-label="Topics"></nav>
+<div id="chat" role="log" aria-live="polite"></div>
+<form><input aria-label="Enter disease name" maxlength="160" required placeholder="Try dengue or मधुमेह" autocomplete="off"><button type="submit">Ask</button></form>
+<small>For general education only. This tool cannot diagnose, triage, or recommend treatment. Avoid entering personal details. Queries stay in this tab. Source links open WHO in a new tab.</small>
+<button id="clear">Clear chat</button></main>
+<script src="search.js"></script><script src="chat.js"></script></html>
