@@ -1,28 +1,17 @@
-# Health Atlas · Disease awareness chatbot
+# Health Atlas
 
-Open index.html in a browser with the other files alongside it. No installation, tracking, database or API key is needed.
+[Try the hosted demo](https://sivamdangua.pages.dev/health-atlas/)
 
-Ask about dengue, malaria, diabetes, tuberculosis or hypertension. Try “TB”, “मधुमेह” or “dengue and malaria”. Select a suggested topic to open the corresponding [WHO fact sheet](https://www.who.int/news-room/fact-sheets). The linked pages are in English.
+I wanted a short way to look up a WHO fact sheet even when I only remembered part of the spelling. Try typing diabete, T.B. or मधुमेह. You can also select a topic directly.
 
-## Example conversations
+I included dengue, diabetes, tuberculosis, hypertension and malaria. The search works in English and Hindi. The linked [WHO fact sheets](https://www.who.int/news-room/fact-sheets) are in English.
 
-| Query | What happens |
-| --- | --- |
-| Which page explains TB? | Opens a choice for tuberculosis |
-| मधुमेह | Returns the diabetes link with a Hindi label |
-| diabete | Suggests diabetes as an approximate match |
-| fever | Asks the reader to choose a supported topic |
+## How it works
 
-## NLP method and limits
+I keep a small list of names and aliases in search.js. Exact matches come first. For longer English words I compare overlapping groups of three characters using the Dice coefficient. I mark close spellings as possible matches. I only allow a single edit after the first two letters for a possible match. I require exact blood pressure terms, Hindi aliases and short names like TB. For example, the search used to confuse hypotension with hypertension. I added a regression test for that pair.
 
-The chatbot uses lexical retrieval. It has no training stage or remote model call. This makes the result easy to inspect but limits coverage to the five supported topics. A similarity score measures spelling overlap only.
+This is a local text search with a chat interface. There is no trained model, medical assessment or generated advice. A symptom such as fever on its own gives no disease suggestion.
 
-Each known alias is indexed once. Repeated words in the same question are scored only once.
+## Run it
 
-A small bilingual dictionary maps disease names and aliases to WHO links. Exact names score 1. For longer words the tool compares sets of character trigrams using the Sørensen–Dice coefficient. Scores below 0.6 are rejected. Approximate results are labeled. Short aliases require an exact match.
-
-The page renders questions as text. It sends no requests while matching, and clearing the conversation removes it from the page. Following a source link opens an external WHO page. Avoid entering private health details.
-
-Run `node test.js` to check aliases, spelling variations, multiple topics and unknown inputs.
-
-This is an educational information retrieval prototype. It does not infer disease from symptoms, provide clinical advice or use a generative model. Language support is limited to the included vocabulary. No voice feature is implemented.
+Open index.html in a browser. Use node test.js to check the search rules. The page embeds the same search engine. Searches stay in this tab and source links open WHO pages in English.
